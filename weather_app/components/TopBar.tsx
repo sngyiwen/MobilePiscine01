@@ -1,8 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import * as Location from "expo-location";
-import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
-
-
+import { View, StyleSheet, TextInput, TouchableOpacity } from "react-native";
 
 type TopBarProps = {
   searchText: string;
@@ -12,16 +10,16 @@ type TopBarProps = {
 
 export default function TopBar({searchText, onChangeSearchText, onGeolocate}: TopBarProps) {
   const handleGeolocate = async () => {
-    await Location.requestForegroundPermissionsAsync(); //requestion permission for geo location
-    onGeolocate(); //will grant "yes" regardless lol
+    await Location.requestForegroundPermissionsAsync();
+    onGeolocate();
   };
   return (
     <View style={styles.container}>
       <Ionicons name="search" size={18} color="#888" style={styles.icon}/>
       <TextInput style={styles.input} placeholder="Search location..." placeholderTextColor="#888" value={searchText} onChangeText={onChangeSearchText}/>
       <TouchableOpacity onPress={handleGeolocate} style={styles.geoButton}>
-        <Ionicons name="navigate" size={20} color="#2563eb" />
-      </TouchableOpacity>    
+        <Ionicons name="navigate" size={20} color="#000" />
+      </TouchableOpacity>
     </View>
   );
 };
