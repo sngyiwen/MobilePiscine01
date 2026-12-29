@@ -39,6 +39,7 @@ yarn-error.*
 # Claude
 .claude/
 CLAUDE.md
+AGENTS.md
 
 # generated native folders
 /ios
