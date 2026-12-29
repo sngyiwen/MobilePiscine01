@@ -7,7 +7,7 @@ import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
 type TopBarProps = {
   searchText: string;
   onChangeSearchText: (text: string) => void;
-  onGeoLocate: () => void;
+  onGeolocate: () => void;
 };
 
 export default function TopBar({searchText, onChangeSearchText, onGeolocate}: TopBarProps) {

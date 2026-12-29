@@ -9,27 +9,27 @@ const tabNames = ["Currently", "Today", "Weekly"];
 
 export default function App() {
     const [index, setIndex] = useState(0);
-    // const [searchText, setSearchText] = useState("");
-    // const [subtitle, setSubtitle] = useState("");
+    const [searchText, setSearchText] = useState("");
+    const [subtitle, setSubtitle] = useState("");
 
-    // const handleChangeSearchText = (text: string) => {
-    //   setSearchText(text);
-    //   setSubtitle(text);
-    // };
+    const handleChangeSearchText = (text: string) => {
+      setSearchText(text);
+      setSubtitle(text);
+    };
 
-    // const handleGeolocate = () => {
-    //   setSearchText("");
-    //   setSubtitle("Geolocation");
-    // };
+    const handleGeolocate = () => {
+      setSearchText("");
+      setSubtitle("Geolocation");
+    };
 
     return (
       <SafeAreaView style={styles.container}>
-        {/* <TopBar
+        <TopBar
           searchText={searchText}
           onChangeSearchText={handleChangeSearchText}
-          onGeoLocate={handleGeolocate}
+          onGeolocate={handleGeolocate}
         />
-        <TabContent tabName={tabNames[index]} subtitle={subtitle} /> */}
+        <TabContent tabName={tabNames[index]} subtitle={subtitle} />
         <BottomBar activeIndex={index} onSelect={setIndex} />
       </SafeAreaView>
     );
