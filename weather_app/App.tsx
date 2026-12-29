@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import BottomBar from "./components/BottomBar";
 import TopBar from "./components/TopBar";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native";
 import TabContent from "./screens/TabContent";
 
@@ -23,15 +23,17 @@ export default function App() {
     };
 
     return (
-      <SafeAreaView style={styles.container}>
-        <TopBar
-          searchText={searchText}
-          onChangeSearchText={handleChangeSearchText}
-          onGeolocate={handleGeolocate}
-        />
-        <TabContent tabName={tabNames[index]} subtitle={subtitle} />
-        <BottomBar activeIndex={index} onSelect={setIndex} />
-      </SafeAreaView>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.container}>
+          <TopBar
+            searchText={searchText}
+            onChangeSearchText={handleChangeSearchText}
+            onGeolocate={handleGeolocate}
+          />
+          <TabContent tabName={tabNames[index]} subtitle={subtitle} />
+          <BottomBar activeIndex={index} onSelect={setIndex} />
+        </SafeAreaView>
+      </SafeAreaProvider>
     );
 }
 
