@@ -44,3 +44,6 @@ AGENTS.md
 # generated native folders
 /ios
 /android
+
+# PDFs
+*.pdf
