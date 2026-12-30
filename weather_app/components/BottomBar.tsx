@@ -1,16 +1,14 @@
-import React from "react";
+import { StyleSheet, View, TouchableOpacity, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 
 type Tab = {
   name: string;
   icon: keyof typeof Ionicons.glyphMap;
-};
-
+}
 const tabs: Tab[] = [
   { name: "Currently", icon: "sunny-outline" },
   { name: "Today", icon: "calendar-outline" },
-  { name: "Weekly", icon: "calendar-number-outline"},
+  { name: "Weekly", icon: "calendar-number-outline" },
 ]
 
 type BottomBarProps = {
@@ -21,7 +19,7 @@ type BottomBarProps = {
 export default function BottomBar({ activeIndex, onSelect }: BottomBarProps){
   return(
     <View style={styles.container}>
-      {tabs.map((tab, index) => {
+      {tabs.map((tab, index)=>{
         const isActive = index === activeIndex;
         return(
           <TouchableOpacity key={tab.name} style={styles.tab} onPress={() => onSelect(index)}>
@@ -30,12 +28,11 @@ export default function BottomBar({ activeIndex, onSelect }: BottomBarProps){
               {tab.name}
             </Text>
           </TouchableOpacity>
-        );
+        )
       })}
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: {
@@ -46,9 +43,9 @@ const styles = StyleSheet.create({
   },
   tab: {
     flex: 1,
-    alignItems: "center",
+    alignItems: "center",    
   },
-  label: {
+   label: {
     fontSize: 12,
     color: "#888",
     marginTop: 2,
@@ -57,4 +54,4 @@ const styles = StyleSheet.create({
     color: "#2563eb",
     fontWeight: "600",
   },
-});
+}); 
